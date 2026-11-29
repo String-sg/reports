@@ -10,6 +10,11 @@ import {
 } from '@/lib/reporting/overview'
 import './overview.css'
 
+const yearInReview = [
+  { year: 2025, href: 'https://medium.com/string/it-happened-on-string-2025-09836fdef4b3' },
+  { year: 2024, href: 'https://medium.com/string/it-happened-on-string-e7f0a5df81f3' },
+]
+
 function ProductRow({ slug }: { slug: string }) {
   const project = overviewProject(slug)
   let value = 'WIP', label = 'Metrics in progress', extra: string | undefined
@@ -56,6 +61,7 @@ export default function ReportsIndexPage() {
           />
         </article>
       </section>
+      <a className="year-in-review-jump" href="#year-in-review">Jump to year in review</a>
       <div className="content">
         <div className="report-sections">
           <section className="panel" aria-labelledby="products-heading">
@@ -82,6 +88,21 @@ export default function ReportsIndexPage() {
           <details className="reach-group"><summary><span>Partnerships</span><strong>{formatReach(partnerOrganisations.length)}</strong></summary><div className="group-body"><p className="sub">Venue sponsorship and programme support</p><ul className="partner-list">{partnerOrganisations.map(name => <li key={name}>{name}</li>)}</ul></div></details>
         </aside>
       </div>
+      <section className="panel year-in-review" aria-labelledby="year-in-review">
+        <div className="panel-head">
+          <h2 id="year-in-review" tabIndex={-1}>Year in review</h2>
+          <p className="sub" id="year-in-review-link-note">Both articles open on Medium in a new tab.</p>
+        </div>
+        <ul role="list">
+          {yearInReview.map(({ year, href }) => (
+            <li key={year}>
+              <a href={href} target="_blank" rel="noopener noreferrer" aria-describedby="year-in-review-link-note">
+                Read the {year} year in review
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
       <nav className="report-links" aria-label="Reports pages"><Link href="/changelog">Changelog</Link></nav>
     </main>
   </div>

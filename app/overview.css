@@ -115,6 +115,19 @@
     .report-overview .report-links { display: flex; justify-content: flex-end; margin-top: 26px; min-height: 44px; font-size: 11px; }
     .report-overview .report-links a { display: inline-flex; align-items: center; min-height: 44px; }
 
+    .report-overview .year-in-review-jump, .report-overview .year-in-review a {
+      display: flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px;
+    }
+    .report-overview .year-in-review-jump { width: fit-content; margin-top: 6px; font-size: 12px; }
+    .report-overview .year-in-review-jump + .content { margin-top: 10px; }
+    .report-overview .year-in-review { margin-top: 22px; }
+    .report-overview .year-in-review .panel-head { display: block; }
+    .report-overview .year-in-review .sub { margin-top: 4px; }
+    .report-overview .year-in-review ul { margin: 0; padding: 0; list-style: none; }
+    .report-overview .year-in-review li + li { border-top: 1px solid var(--line); }
+    .report-overview .year-in-review a { padding: 10px 23px; font-weight: 600; }
+    .report-overview .year-in-review a:focus-visible { outline-offset: -4px; }
+
 .report-overview .sui-header { position: static; }
 .report-overview .sui-header-inner { max-width: 1120px; min-height: 76px; padding: 12px 32px; }
 .report-overview .sui-brand { gap: 15px; }
