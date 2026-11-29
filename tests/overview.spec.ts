@@ -63,6 +63,20 @@ test('year-in-review jump puts both Medium links in keyboard order', async ({ pa
   const latest = panel.getByRole('link', { name: 'Read the 2025 year in review' })
   const previous = panel.getByRole('link', { name: 'Read the 2024 year in review' })
 
+  await expect(page.getByText('All time', { exact: true })).toHaveCount(0)
+  const partnerships = (await page.getByRole('region', { name: 'Partnerships', exact: true }).boundingBox())!
+  const reach = (await page.getByRole('complementary', { name: 'Cumulative reach' }).boundingBox())!
+  const review = (await panel.boundingBox())!
+  if (page.viewportSize()!.width > 800) {
+    const savings = (await page.getByRole('article', { name: 'Estimated educator hours saved across products' }).boundingBox())!
+    expect(review.y).toBe(partnerships.y)
+    expect(review.x).toBe(savings.x)
+    expect(review.width).toBe(savings.width)
+  } else {
+    expect(review.y).toBeGreaterThan(reach.y + reach.height)
+    expect(reach.y).toBeGreaterThan(partnerships.y + partnerships.height)
+  }
+
   await jump.focus()
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/#year-in-review$/)

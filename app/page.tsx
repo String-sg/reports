@@ -44,7 +44,6 @@ export default function ReportsIndexPage() {
     <ReportHeader theme="light" />
     <main className="wrap">
       <h1 className="sr-only">String Reports</h1>
-      <div className="period-bar" aria-label="Reporting period"><span className="period">All time</span></div>
       <section className="outcomes" aria-label="All-time outcomes">
         <article className="outcome north-star" aria-labelledby="north-star-heading">
           <p className="eyebrow"><span className="star" aria-hidden="true">✳</span> North Star · Teaching &amp; learning</p>
@@ -72,8 +71,8 @@ export default function ReportsIndexPage() {
           <section className="panel" aria-labelledby="programs-heading"><div className="panel-head"><h2 id="programs-heading">Programs</h2><span>Community learning</span></div>
             <Link className="product" href="/events"><div><p className="name">Events</p><p className="sub">{reviewedEvents.events.length} community sessions</p></div><div className="result"><strong>{formatReach(reviewedEvents.participation, reviewedEvents.estimated)}</strong><p className="sub">participation ↗</p></div></Link>
           </section>
-          <section className="panel" aria-labelledby="partners-heading"><div className="panel-head"><h2 id="partners-heading">Partnerships</h2></div><div className="product"><div><p className="name">Supporting organisations</p><p className="sub">Venue sponsorship and programme support</p></div><div className="result"><strong>{formatReach(partnerOrganisations.length)}</strong><p className="sub">organisations</p></div></div></section>
         </div>
+        <section className="panel partnerships" aria-labelledby="partners-heading"><div className="panel-head"><h2 id="partners-heading">Partnerships</h2></div><div className="product"><div><p className="name">Supporting organisations</p><p className="sub">Venue sponsorship and programme support</p></div><div className="result"><strong>{formatReach(partnerOrganisations.length)}</strong><p className="sub">organisations</p></div></div></section>
         <aside className="panel breakdown" aria-labelledby="reach-heading">
           <p className="headline-value">{formatReach(cumulativeReach)}</p>
           <h2 id="reach-heading">Cumulative reach</h2>
@@ -87,22 +86,22 @@ export default function ReportsIndexPage() {
           </div></details>
           <details className="reach-group"><summary><span>Partnerships</span><strong>{formatReach(partnerOrganisations.length)}</strong></summary><div className="group-body"><p className="sub">Venue sponsorship and programme support</p><ul className="partner-list">{partnerOrganisations.map(name => <li key={name}>{name}</li>)}</ul></div></details>
         </aside>
+        <section className="panel year-in-review" aria-labelledby="year-in-review">
+          <div className="panel-head">
+            <h2 id="year-in-review" tabIndex={-1}>Year in review</h2>
+            <p className="sub" id="year-in-review-link-note">Both articles open on Medium in a new tab.</p>
+          </div>
+          <ul role="list">
+            {yearInReview.map(({ year, href }) => (
+              <li key={year}>
+                <a href={href} target="_blank" rel="noopener noreferrer" aria-describedby="year-in-review-link-note">
+                  Read the {year} year in review
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
-      <section className="panel year-in-review" aria-labelledby="year-in-review">
-        <div className="panel-head">
-          <h2 id="year-in-review" tabIndex={-1}>Year in review</h2>
-          <p className="sub" id="year-in-review-link-note">Both articles open on Medium in a new tab.</p>
-        </div>
-        <ul role="list">
-          {yearInReview.map(({ year, href }) => (
-            <li key={year}>
-              <a href={href} target="_blank" rel="noopener noreferrer" aria-describedby="year-in-review-link-note">
-                Read the {year} year in review
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
       <nav className="report-links" aria-label="Reports pages"><Link href="/changelog">Changelog</Link></nav>
     </main>
   </div>
