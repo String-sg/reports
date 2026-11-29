@@ -46,9 +46,8 @@ export default function ReportsIndexPage() {
       <h1 className="sr-only">String Reports</h1>
       <section className="outcomes" aria-label="All-time outcomes">
         <article className="outcome north-star" aria-labelledby="north-star-heading">
-          <p className="eyebrow"><span className="star" aria-hidden="true">✳</span> North Star · Teaching &amp; learning</p>
+          <p className="headline-value">{formatReach(teachingAdoption.value)}</p>
           <h2 id="north-star-heading">Educators applying String products or concepts in teaching</h2>
-          <div className="status"><p className="headline-value">{formatReach(teachingAdoption.value)}</p></div>
         </article>
         <article className="outcome savings" aria-labelledby="savings-heading">
           <p className="headline-value">{estimatedHoursSaved.toLocaleString('en-SG')}</p>
@@ -60,7 +59,6 @@ export default function ReportsIndexPage() {
           />
         </article>
       </section>
-      <a className="year-in-review-jump" href="#year-in-review">Jump to year in review</a>
       <div className="content">
         <div className="report-sections">
           <section className="panel" aria-labelledby="products-heading">
