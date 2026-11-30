@@ -25,3 +25,32 @@ test('detail reports and changelog align with the overview', async ({ page }) =>
     await expect(page.locator('footer')).toHaveCount(1)
   }
 })
+
+test('Reports navigation is a keyboard-operable disclosure on mobile', async ({ page }) => {
+  await page.goto('/')
+  const menu = page.getByRole('button', { name: 'Menu', exact: true })
+  const nav = page.getByRole('navigation', { name: 'Main navigation' })
+  if (page.viewportSize()!.width > 560) {
+    await expect(menu).toBeHidden()
+    await expect(nav.getByRole('link', { name: 'Community' })).toBeVisible()
+    return
+  }
+
+  await expect(menu).toHaveAttribute('aria-expanded', 'false')
+  await expect(nav).toBeHidden()
+  await menu.focus()
+  await page.keyboard.press('Enter')
+  await expect(menu).toHaveAttribute('aria-expanded', 'true')
+  await expect(nav.getByRole('link')).toHaveText(['Community', 'Skills', 'Join String'])
+  await page.keyboard.press('Tab')
+  await expect(nav.getByRole('link', { name: 'Community' })).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(menu).toBeFocused()
+  await expect(menu).toHaveAttribute('aria-expanded', 'false')
+  await expect(nav).toBeHidden()
+
+  await page.goto('/diagrams')
+  await expect(nav).toBeHidden()
+  await menu.tap()
+  await expect(nav.getByRole('link', { name: 'Join String' })).toBeVisible()
+})
