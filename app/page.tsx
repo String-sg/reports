@@ -74,7 +74,6 @@ export default function ReportsIndexPage() {
         <aside className="panel breakdown" aria-labelledby="reach-heading">
           <p className="headline-value">{formatReach(cumulativeReach)}</p>
           <h2 id="reach-heading">Cumulative reach</h2>
-          <p className="reach-note">People may appear in more than one group.</p>
           <details className="reach-group"><summary><span>Products</span><strong>{formatReach(productReach)}</strong></summary><div className="group-body"><PastReach /><div className="contribution"><div className="contribution-label"><span>Diagrams · historical</span><strong>{overviewProject('diagrams').teacherImpact}</strong></div></div></div></details>
           <details className="reach-group"><summary><span>Programs</span><strong>{formatReach(reviewedEvents.participation, reviewedEvents.estimated)}</strong></summary><div className="group-body">
             {eventReachGroups.map(group => <details className="category" key={group.name}><summary><span>{group.name}</span><strong>{formatReach(group.participation, group.estimated)}</strong></summary><ul className="event-links">{group.eventIds.map(id => {

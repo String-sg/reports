@@ -59,8 +59,7 @@
     .report-overview .result strong { font: 700 21px var(--font-space-grotesk), sans-serif; }
     .report-overview .row-name { display: flex; gap: 13px; align-items: center; }
     .report-overview .breakdown { grid-area: reach; padding: 23px 30px; }
-    .report-overview .breakdown h2 { margin: 8px 0 4px; }
-    .report-overview p.reach-note { margin-bottom: 15px; color: var(--muted); font-size: 11px; }
+    .report-overview .breakdown h2 { margin: 8px 0 15px; }
     .report-overview details { border-top: 1px solid var(--line); }
     .report-overview summary { display: flex; align-items: center; gap: 10px; min-height: 56px; cursor: pointer; list-style: none; font-size: 12px; }
     .report-overview summary::-webkit-details-marker { display: none; }
